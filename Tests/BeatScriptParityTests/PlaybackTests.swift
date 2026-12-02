@@ -79,11 +79,22 @@ final class PlaybackTests: XCTestCase {
 
     let t0 = Date()
     e.stop()
-    let decksStopped = !(["A", "B"].compactMap { e.deck($0) }.contains { $0.playing })
-    XCTAssertTrue(decksStopped, "Stop stops every deck before it returns")
+    // Stop stops the decks under the engine's lock before it returns; `state(deck).playing` is the audio
+    // thread's mirror of that, which catches up on the next render callback (a few ms).
+    let decksStopped = wait(0.25) { !(["A", "B"].compactMap { e.deck($0) }.contains { $0.playing }) }
+    let deckMs = Int(Date().timeIntervalSince(t0) * 1000)
+    XCTAssertTrue(decksStopped, "every deck reads stopped within 250 ms of Stop")
+    var trace: [String] = []
+    for ms in [25, 50, 100, 150, 250, 500, 1000, 1500, 2500] {
+      let at = t0.addingTimeInterval(Double(ms) / 1000)
+      if at > Date() { Thread.sleep(until: at) }
+      let ds = ["A", "B"].compactMap { e.deck($0) }.map { String(format: "%@ %.5f", $0.deck, $0.level) }.joined(separator: " ")
+      trace.append("\(ms)ms \(ds)")
+    }
+    print("PLAYBACK decay \(trace)")
     let quiet = wait(1.0) { e.level() < 0.001 }
     let took = Date().timeIntervalSince(t0)
-    print("PLAYBACK stop: decks stopped \(decksStopped), level \(e.level()) after \(Int(took * 1000)) ms, running \(e.status().running)")
+    print("PLAYBACK stop: decks stopped \(decksStopped) after \(deckMs) ms, level \(e.level()) after \(Int(took * 1000)) ms, running \(e.status().running)")
     XCTAssertTrue(quiet, "silent after Stop: level \(e.level())")
     XCTAssertLessThan(took, 0.25, "silent at once")
     XCTAssertFalse(e.status().running, "the program ended")
