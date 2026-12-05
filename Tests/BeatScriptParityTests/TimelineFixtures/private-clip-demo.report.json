@@ -1,0 +1,190 @@
+{
+ "arranged": true,
+ "canonical": "#! beatscript 2\nuse restricted\ntempo 124\nkey am\nsample vox_a from \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\" license restricted-private else bright-pluck\nsection intro 8 bars {\n  deck A: kick x ~ ~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ ~\n}\nsection drop 16 bars {\n  deck A: kick x ~ x ~\n  at bar 0 for 8 bars: row: clip vox_a crop=32..64\n  deck B: bass a2 ~ c3 ~ inst=sub-bass\n}\narrange intro drop\n",
+ "cid": "z4EBG9jA2WbsEvroKp3da8hKCZQB95E2efPG19udCBbYMMoUuoa",
+ "decks": [
+  "A",
+  "B"
+ ],
+ "diagnostics": [
+  {
+   "col": 3,
+   "end": 380,
+   "end_col": 51,
+   "help": "it checks, and plays in the BeatScript app (the booth); here the line does nothing",
+   "line": 12,
+   "message": "the browser does not play this: `loops` (the browser's engine has no such unit)",
+   "render": "warning: the browser does not play this: `loops` (the browser's engine has no such unit)\n  --> 12:3\n   |\n12 |   at bar 0 for 8 bars: row: clip vox_a crop=32..64\n   |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n   = help: it checks, and plays in the BeatScript app (the booth); here the line does nothing",
+   "severity": "warning",
+   "start": 332
+  },
+  {
+   "col": 3,
+   "end": 380,
+   "end_col": 51,
+   "help": "it checks, and plays in the BeatScript app (the booth); here the line does nothing",
+   "line": 12,
+   "message": "the browser does not play this: `clips` (the browser's engine has no such unit)",
+   "render": "warning: the browser does not play this: `clips` (the browser's engine has no such unit)\n  --> 12:3\n   |\n12 |   at bar 0 for 8 bars: row: clip vox_a crop=32..64\n   |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n   = help: it checks, and plays in the BeatScript app (the booth); here the line does nothing",
+   "severity": "warning",
+   "start": 332
+  }
+ ],
+ "ends": true,
+ "errors": 0,
+ "expanded_cid": "z4EBG9jA2WbsEvroKp3da8hKCZQB95E2efPG19udCBbYMMoUuoa",
+ "infos": 0,
+ "key": "am",
+ "loops": false,
+ "nets": {
+  "drop@8:A": "z4EBG9jG5wbNE7BddUYj4Edak6Z129ZvdCxvLgprP7J8S3DmaU7",
+  "drop@8:B": "z4EBG9jAZT3bS1kJpPMPzKfNUDzuCiVfvBaNES32HRSyAHYYVZg",
+  "intro@0:A": "z4EBG9izN6mX4fNt5oW32iaq2jHPR8QUbafhnDUkz1rNjDq6yeE"
+ },
+ "ok": true,
+ "renamed_cid": "z4EBG9j7Wt8XY2BuNExqivqV6dMbVDBVboKyy5NeMjZXRdjdxVo",
+ "restricted": true,
+ "seconds": 46.452,
+ "sections": [
+  {
+   "bars": 8,
+   "name": "intro",
+   "start": 0
+  },
+  {
+   "bars": 16,
+   "name": "drop",
+   "start": 8
+  }
+ ],
+ "song_bars": 24,
+ "song_nets": {
+  "A": "z4EBG9j8cpcuQ9rFQ7FJbuPy2dexCJFgkLDYT4LbnFNdghDhLSM",
+  "B": "z4EBG9jGghhJd4Jo3R39w8bw3pLMF1Q8vj7nZ1ZuAqikmd2AnZc"
+ },
+ "swing": null,
+ "tempo": 124,
+ "timeline": {
+  "blocks": [
+   {
+    "bars": 8,
+    "col": 11,
+    "end_col": 47,
+    "end_line": 8,
+    "lane": "A.kick",
+    "line": 8,
+    "params": {},
+    "placed": false,
+    "play": 0,
+    "section": "intro",
+    "span": {
+     "end": 281,
+     "end16": 281,
+     "start": 245,
+     "start16": 245
+    },
+    "start": 0,
+    "text": "kick x ~ ~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ ~"
+   },
+   {
+    "bars": 16,
+    "col": 11,
+    "end_col": 23,
+    "end_line": 11,
+    "lane": "A.kick",
+    "line": 11,
+    "params": {},
+    "placed": false,
+    "play": 1,
+    "section": "drop",
+    "span": {
+     "end": 329,
+     "end16": 329,
+     "start": 317,
+     "start16": 317
+    },
+    "start": 8,
+    "text": "kick x ~ x ~"
+   },
+   {
+    "bars": 8,
+    "col": 3,
+    "crop": [
+     32,
+     64
+    ],
+    "end_col": 51,
+    "end_line": 12,
+    "lane": "row.vox_a",
+    "line": 12,
+    "params": {
+     "crop": "32..64"
+    },
+    "placed": true,
+    "play": 1,
+    "sample": "vox_a",
+    "section": "drop",
+    "span": {
+     "end": 380,
+     "end16": 380,
+     "start": 332,
+     "start16": 332
+    },
+    "start": 8,
+    "text": "at bar 0 for 8 bars: row: clip vox_a crop=32..64"
+   },
+   {
+    "bars": 16,
+    "col": 11,
+    "end_col": 39,
+    "end_line": 13,
+    "lane": "B.bass",
+    "line": 13,
+    "params": {
+     "inst": "sub-bass"
+    },
+    "placed": false,
+    "play": 1,
+    "section": "drop",
+    "span": {
+     "end": 419,
+     "end16": 419,
+     "start": 391,
+     "start16": 391
+    },
+    "start": 8,
+    "text": "bass a2 ~ c3 ~ inst=sub-bass"
+   }
+  ],
+  "chips": [],
+  "lanes": [
+   {
+    "id": "A.kick",
+    "inst": null,
+    "kind": "part",
+    "role": "kick",
+    "route": null,
+    "target": "A"
+   },
+   {
+    "id": "row.vox_a",
+    "inst": null,
+    "kind": "audio",
+    "role": "vox_a",
+    "route": null,
+    "target": "row"
+   },
+   {
+    "id": "B.bass",
+    "inst": "sub-bass",
+    "kind": "part",
+    "role": "bass",
+    "route": null,
+    "target": "B"
+   }
+  ]
+ },
+ "uses_assets": true,
+ "version": 2,
+ "warnings": 2
+}

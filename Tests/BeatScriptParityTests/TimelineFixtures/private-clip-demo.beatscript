@@ -1,0 +1,15 @@
+#! beatscript 2
+#! name: private-clip-demo
+use restricted
+tempo 124
+key am
+sample vox_a from "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" license restricted-private else bright-pluck
+section intro 8 bars {
+  deck A: kick x ~ ~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ ~
+}
+section drop 16 bars {
+  deck A: kick x ~ x ~
+  at bar 0 for 8 bars: row: clip vox_a crop=32..64
+  deck B: bass a2 ~ c3 ~ inst=sub-bass
+}
+arrange intro drop

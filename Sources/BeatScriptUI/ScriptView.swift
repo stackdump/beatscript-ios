@@ -18,14 +18,18 @@ public struct ScriptView: View {
   public init(model: ScriptModel) { self.model = model }
 
   public var body: some View {
-    VStack(spacing: 0) {
-      topBar
-      toolsRow
-      nameLine
-      header
-      CodeEditor(text: $model.text, marks: model.liveMarks, follow: model.follow)
-      problemsLine
-      transport
+    GeometryReader { g in
+      let landscape = TimelinePane.isLandscape(g.size)
+      VStack(spacing: 0) {
+        topBar
+        toolsRow
+        nameLine
+        header
+        CodeEditor(text: $model.text, marks: model.liveMarks, follow: model.follow)
+        problemsLine
+        timelinePane(landscape: landscape, height: g.size.height)
+        transport
+      }
     }
     .background(Palette.background)
     .foregroundStyle(Palette.text)
@@ -83,6 +87,9 @@ public struct ScriptView: View {
       } label: { Label("Open", systemImage: "link") }
       Link(destination: URL(string: "\(Links.site)/docs/cheatsheet.md")!) { Label("Docs", systemImage: "book") }
       Spacer()
+      Toggle(isOn: $model.showTimeline) { Label("Timeline", systemImage: "rectangle.split.3x1") }
+        .toggleStyle(.button)
+        .accessibilityIdentifier("timeline-toggle")
     }
     .font(.subheadline)
     .padding(.horizontal, 16).padding(.vertical, 8)
@@ -135,6 +142,15 @@ public struct ScriptView: View {
     guard let s, s.running else { return 0 }
     if let b = s.songBar, let n = s.songBars, n > 0 { return min(1, Double(b) / Double(n)) }
     return model.liveMarks?.headerProgress ?? s.barFrac
+  }
+
+  /// The read-only Timeline under the editor (`TimelinePane`: the lanes in landscape, the compact fallback in portrait).
+  @ViewBuilder
+  private func timelinePane(landscape: Bool, height: CGFloat) -> some View {
+    if model.showTimeline, let t = model.timeline {
+      Divider().background(Palette.panel)
+      TimelinePane(layout: t, playhead: model.playhead, follow: model.follow, landscape: landscape, maxHeight: height * 0.42)
+    }
   }
 
   private var problemsLine: some View {

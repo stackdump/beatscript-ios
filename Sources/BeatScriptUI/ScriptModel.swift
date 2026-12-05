@@ -22,6 +22,11 @@ public final class ScriptModel {
   public private(set) var tempo: Double = 0
   public private(set) var level: Float = 0
   public var follow = true
+  /// The read-only Timeline (landscape; portrait shows its compact fallback). The editor's program and the one that
+  /// plays are laid out apart, so the playhead is drawn over the program that is heard.
+  public var showTimeline = true
+  public private(set) var editorTimeline: TimelineLayout?
+  public private(set) var playingTimeline: TimelineLayout?
   /// A note for the person, shown in the card that did the thing (DESIGN: no toasts).
   public var note: String?
   public private(set) var examples: [BeatscriptExample] = []
@@ -45,6 +50,7 @@ public final class ScriptModel {
     }
     pairing.attach(self)
     start()
+    scheduleCheck()
   }
 
   // MARK: the transport
@@ -74,7 +80,9 @@ public final class ScriptModel {
     let t = text
     Task.detached(priority: .userInitiated) {
       let ev = engine.eval(t)
+      let layout = ev.ok ? ScriptModel.layout(t) : nil
       await MainActor.run {
+        if let layout { self.playingTimeline = layout }
         self.lastEval = ev
         self.check = ev
         if ev.ok {
@@ -159,6 +167,30 @@ public final class ScriptModel {
     return m
   }
 
+  // MARK: the Timeline
+
+  /// `text` laid out from the engine's `check` report; nil when the report says nothing to draw (it does not check).
+  nonisolated static func layout(_ text: String) -> TimelineLayout? {
+    guard let r = TimelineReport.decode(beatscriptCheckReport(text: text)), r.ok else { return nil }
+    return TimelineLayout(report: r, text: text)
+  }
+
+  /// The layout of the program that plays (matched by CID), else the editor's.
+  public var timeline: TimelineLayout? {
+    if running, let cid = status?.cid {
+      if playingTimeline?.cid == cid { return playingTimeline }
+      if editorTimeline?.cid == cid { return editorTimeline }
+      return playingTimeline ?? editorTimeline
+    }
+    return editorTimeline
+  }
+
+  /// The playhead in the song's bars, or nil when nothing plays.
+  public var playhead: Double? {
+    guard let s = status, let t = timeline else { return nil }
+    return t.playhead(running: running, songBar: s.songBar.map(Int.init), bar: Int(s.bar), barFrac: s.barFrac)
+  }
+
   /// The problems line: the latest check of the editor's text.
   public var problems: [BeatscriptDiag] { check?.diagnostics ?? [] }
 
@@ -197,9 +229,11 @@ public final class ScriptModel {
       try? await Task.sleep(nanoseconds: 250_000_000)
       if Task.isCancelled { return }
       let ev = beatscriptCheck(text: t, storeDir: store)
+      let layout = ScriptModel.layout(t)
       await MainActor.run { [weak self] in
         guard let self, self.text == t else { return }
         self.check = ev
+        if let layout { self.editorTimeline = layout }
       }
     }
   }

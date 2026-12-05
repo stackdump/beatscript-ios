@@ -1,0 +1,973 @@
+{
+ "arrange": {
+  "passes": 1,
+  "patterns": {
+   "drm_hat": [
+    {
+     "gen": 0,
+     "mutation": null,
+     "ops": "",
+     "pass": null,
+     "text": "~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ ~ x ~"
+    },
+    {
+     "gen": 1,
+     "mutation": 0,
+     "ops": "euclid 7",
+     "pass": 0,
+     "text": "x ~ ~ x ~ x ~ x ~ ~ x ~ x ~ x ~"
+    },
+    {
+     "gen": 2,
+     "mutation": 4,
+     "ops": "grow",
+     "pass": 0,
+     "text": "x ~ ~ x ~ x ~ x ~ ~ x ~ x ~ x x"
+    },
+    {
+     "gen": 3,
+     "mutation": 6,
+     "ops": "decay",
+     "pass": 0,
+     "text": "x ~ ~ x ~ ~ ~ x ~ ~ x ~ x ~ x x"
+    }
+   ],
+   "drm_kick": [
+    {
+     "gen": 0,
+     "mutation": null,
+     "ops": "",
+     "pass": null,
+     "text": "x ~ ~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ ~"
+    },
+    {
+     "gen": 1,
+     "mutation": 4,
+     "ops": "grow",
+     "pass": 0,
+     "text": "x ~ ~ x x ~ ~ ~ x ~ ~ ~ x ~ ~ ~"
+    },
+    {
+     "gen": 2,
+     "mutation": 6,
+     "ops": "decay",
+     "pass": 0,
+     "text": "x ~ ~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ ~"
+    }
+   ],
+   "syn_arp": [
+    {
+     "gen": 0,
+     "mutation": null,
+     "ops": "",
+     "pass": null,
+     "text": "a3 c4 e4 a4 g4 e4 c4 e4 f3 a3 c4 f4 e4 c4 a3 c4"
+    },
+    {
+     "gen": 1,
+     "mutation": 1,
+     "ops": "rot 3",
+     "pass": 0,
+     "text": "c4 a3 c4 a3 c4 e4 a4 g4 e4 c4 e4 f3 a3 c4 f4 e4"
+    },
+    {
+     "gen": 2,
+     "mutation": 3,
+     "ops": "invert",
+     "pass": 0,
+     "text": "c4 e4 c4 e4 c4 a3 e3 f3 a3 c4 a3 g4 e4 c4 g3 a3"
+    }
+   ]
+  },
+  "plays": [
+   {
+    "bars": 4,
+    "coda": false,
+    "name": "groove",
+    "pass": 0,
+    "reads": [
+     {
+      "gen": 0,
+      "once": false,
+      "pattern": "drm_hat",
+      "text": "~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ ~ x ~"
+     },
+     {
+      "gen": 0,
+      "once": false,
+      "pattern": "drm_kick",
+      "text": "x ~ ~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ ~"
+     },
+     {
+      "gen": 0,
+      "once": false,
+      "pattern": "syn_arp",
+      "text": "a3 c4 e4 a4 g4 e4 c4 e4 f3 a3 c4 f4 e4 c4 a3 c4"
+     }
+    ],
+    "section": "groove",
+    "start_bar": 0
+   },
+   {
+    "bars": 4,
+    "coda": false,
+    "name": "groove@2",
+    "pass": 0,
+    "reads": [
+     {
+      "gen": 1,
+      "once": false,
+      "pattern": "drm_hat",
+      "text": "x ~ ~ x ~ x ~ x ~ ~ x ~ x ~ x ~"
+     },
+     {
+      "gen": 0,
+      "once": false,
+      "pattern": "drm_kick",
+      "text": "x ~ ~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ ~"
+     },
+     {
+      "gen": 0,
+      "once": false,
+      "pattern": "syn_arp",
+      "text": "a3 c4 e4 a4 g4 e4 c4 e4 f3 a3 c4 f4 e4 c4 a3 c4"
+     }
+    ],
+    "section": "groove",
+    "start_bar": 4
+   },
+   {
+    "bars": 4,
+    "coda": false,
+    "name": "groove@3",
+    "pass": 0,
+    "reads": [
+     {
+      "gen": 1,
+      "once": false,
+      "pattern": "drm_hat",
+      "text": "x ~ ~ x ~ x ~ x ~ ~ x ~ x ~ x ~"
+     },
+     {
+      "gen": 0,
+      "once": false,
+      "pattern": "drm_kick",
+      "text": "x ~ ~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ ~"
+     },
+     {
+      "gen": 1,
+      "once": false,
+      "pattern": "syn_arp",
+      "text": "c4 a3 c4 a3 c4 e4 a4 g4 e4 c4 e4 f3 a3 c4 f4 e4"
+     }
+    ],
+    "section": "groove",
+    "start_bar": 8
+   },
+   {
+    "bars": 4,
+    "coda": false,
+    "name": "groove@4",
+    "pass": 0,
+    "reads": [
+     {
+      "gen": 1,
+      "once": false,
+      "pattern": "drm_hat",
+      "text": "x ~ ~ x ~ x ~ x ~ ~ x ~ x ~ x ~"
+     },
+     {
+      "gen": 0,
+      "once": true,
+      "pattern": "drm_kick",
+      "text": "x ~ ~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ ~"
+     },
+     {
+      "gen": 1,
+      "once": false,
+      "pattern": "syn_arp",
+      "text": "c4 a3 c4 a3 c4 e4 a4 g4 e4 c4 e4 f3 a3 c4 f4 e4"
+     }
+    ],
+    "section": "groove",
+    "start_bar": 12
+   },
+   {
+    "bars": 4,
+    "coda": false,
+    "name": "groove@5",
+    "pass": 0,
+    "reads": [
+     {
+      "gen": 1,
+      "once": false,
+      "pattern": "drm_hat",
+      "text": "x ~ ~ x ~ x ~ x ~ ~ x ~ x ~ x ~"
+     },
+     {
+      "gen": 0,
+      "once": false,
+      "pattern": "drm_kick",
+      "text": "x ~ ~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ ~"
+     },
+     {
+      "gen": 2,
+      "once": false,
+      "pattern": "syn_arp",
+      "text": "c4 e4 c4 e4 c4 a3 e3 f3 a3 c4 a3 g4 e4 c4 g3 a3"
+     }
+    ],
+    "section": "groove",
+    "start_bar": 16
+   },
+   {
+    "bars": 4,
+    "coda": false,
+    "name": "groove@6",
+    "pass": 0,
+    "reads": [
+     {
+      "gen": 2,
+      "once": false,
+      "pattern": "drm_hat",
+      "text": "x ~ ~ x ~ x ~ x ~ ~ x ~ x ~ x x"
+     },
+     {
+      "gen": 1,
+      "once": false,
+      "pattern": "drm_kick",
+      "text": "x ~ ~ x x ~ ~ ~ x ~ ~ ~ x ~ ~ ~"
+     },
+     {
+      "gen": 2,
+      "once": false,
+      "pattern": "syn_arp",
+      "text": "c4 e4 c4 e4 c4 a3 e3 f3 a3 c4 a3 g4 e4 c4 g3 a3"
+     }
+    ],
+    "section": "groove",
+    "start_bar": 20
+   },
+   {
+    "bars": 4,
+    "coda": false,
+    "name": "groove@7",
+    "pass": 0,
+    "reads": [
+     {
+      "gen": 2,
+      "once": false,
+      "pattern": "drm_hat",
+      "text": "x ~ ~ x ~ x ~ x ~ ~ x ~ x ~ x x"
+     },
+     {
+      "gen": 1,
+      "once": false,
+      "pattern": "drm_kick",
+      "text": "x ~ ~ x x ~ ~ ~ x ~ ~ ~ x ~ ~ ~"
+     },
+     {
+      "gen": 2,
+      "once": true,
+      "pattern": "syn_arp",
+      "text": "c4 e4 c4 e4 c4 a3 e3 f3"
+     }
+    ],
+    "section": "groove",
+    "start_bar": 24
+   },
+   {
+    "bars": 4,
+    "coda": false,
+    "name": "groove@8",
+    "pass": 0,
+    "reads": [
+     {
+      "gen": 3,
+      "once": false,
+      "pattern": "drm_hat",
+      "text": "x ~ ~ x ~ ~ ~ x ~ ~ x ~ x ~ x x"
+     },
+     {
+      "gen": 2,
+      "once": false,
+      "pattern": "drm_kick",
+      "text": "x ~ ~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ ~"
+     },
+     {
+      "gen": 2,
+      "once": false,
+      "pattern": "syn_arp",
+      "text": "c4 e4 c4 e4 c4 a3 e3 f3 a3 c4 a3 g4 e4 c4 g3 a3"
+     }
+    ],
+    "section": "groove",
+    "start_bar": 28
+   }
+  ],
+  "unbounded": false
+ },
+ "arranged": true,
+ "canonical": "tempo 124\nkey am\nlet drm_kick = x ~ ~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ ~\nlet drm_hat = ~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ ~ x ~\nlet syn_arp = a3 c4 e4 a4 g4 e4 c4 e4 f3 a3 c4 f4 e4 c4 a3 c4\nsection groove 4 bars {\n  deck A: kick drm_kick kit=drums-v8 | hihat drm_hat kit=drums-v8 vel=70..105\n  deck B: arp syn_arp inst=bright-pluck vel=70..100\n}\narrange {\n  groove\n  ~ drm_hat euclid 7\n  groove\n  ~ syn_arp rot 3\n  groove\n  @ drm_kick double\n  groove\n  ~ syn_* invert\n  groove\n  ~ drm_* grow\n  groove\n  @ syn_arp half\n  groove\n  ~ drm_* decay\n  groove\n}\n",
+ "cid": "z4EBG9jELuNXCvY9tz2z1dCY3JwD13P9cRb1D9nKUjAE58MWVTz",
+ "decks": [
+  "A",
+  "B"
+ ],
+ "diagnostics": [],
+ "ends": true,
+ "errors": 0,
+ "expanded_cid": "z4EBG9jELuNXCvY9tz2z1dCY3JwD13P9cRb1D9nKUjAE58MWVTz",
+ "infos": 0,
+ "key": "am",
+ "loops": false,
+ "nets": {
+  "groove@0:A": "z4EBG9j65fWef8NQhwubkgpdqZwYgLU6hdceMDpNYBZqebaAGLG",
+  "groove@0:B": "z4EBG9j1M9VtQQ4RFiikitd7WftzFP1NrTZAEyUL97LyavBAXXm",
+  "groove@2@4:A": "z4EBG9j9PH2eYf9HsPSDfvbP3fTPAZQmaRc49JKHbgEDt1AK78A",
+  "groove@2@4:B": "z4EBG9j1M9VtQQ4RFiikitd7WftzFP1NrTZAEyUL97LyavBAXXm",
+  "groove@3@8:A": "z4EBG9j9PH2eYf9HsPSDfvbP3fTPAZQmaRc49JKHbgEDt1AK78A",
+  "groove@3@8:B": "z4EBG9j98hnyfPxcEDECnzexy6gPkoBxSXv9CwTJnZGQtB954Bo",
+  "groove@4@12:A": "z4EBG9j9TaoHK2iunKqSo114ZNqb7toPUwDmZ6U8iYomSYVYLwG",
+  "groove@4@12:B": "z4EBG9j98hnyfPxcEDECnzexy6gPkoBxSXv9CwTJnZGQtB954Bo",
+  "groove@5@16:A": "z4EBG9j9PH2eYf9HsPSDfvbP3fTPAZQmaRc49JKHbgEDt1AK78A",
+  "groove@5@16:B": "z4EBG9jGQDGTAWp3eJcsB9D6F7kwf5omn5Qbhe1yMpzg4Stbd7i",
+  "groove@6@20:A": "z4EBG9jBppTh37h7eoZUqXLNag6N6h7GLToRCdZHD9TQEnRedCa",
+  "groove@6@20:B": "z4EBG9jGQDGTAWp3eJcsB9D6F7kwf5omn5Qbhe1yMpzg4Stbd7i",
+  "groove@7@24:A": "z4EBG9jBppTh37h7eoZUqXLNag6N6h7GLToRCdZHD9TQEnRedCa",
+  "groove@7@24:B": "z4EBG9jFg5H8Jw6KfxM4mjhsRHoiecrD7qt2QGUyhKo12r4raTb",
+  "groove@8@28:A": "z4EBG9j95RjEHXviFE2ynptVxPLjiKfwAESUr39N1iqtW38uBgo",
+  "groove@8@28:B": "z4EBG9jGQDGTAWp3eJcsB9D6F7kwf5omn5Qbhe1yMpzg4Stbd7i"
+ },
+ "ok": true,
+ "renamed_cid": "z4EBG9jHEKgonTqe3ucsjCSx1dMpeceWXr68HEfZrw2n6Yd62sj",
+ "restricted": false,
+ "seconds": 61.935,
+ "sections": [
+  {
+   "bars": 4,
+   "name": "groove",
+   "start": 0
+  },
+  {
+   "bars": 4,
+   "name": "groove@2",
+   "start": 4
+  },
+  {
+   "bars": 4,
+   "name": "groove@3",
+   "start": 8
+  },
+  {
+   "bars": 4,
+   "name": "groove@4",
+   "start": 12
+  },
+  {
+   "bars": 4,
+   "name": "groove@5",
+   "start": 16
+  },
+  {
+   "bars": 4,
+   "name": "groove@6",
+   "start": 20
+  },
+  {
+   "bars": 4,
+   "name": "groove@7",
+   "start": 24
+  },
+  {
+   "bars": 4,
+   "name": "groove@8",
+   "start": 28
+  }
+ ],
+ "song_bars": 32,
+ "song_nets": {
+  "A": "z4EBG9j7tq68BTNkJQwgfU9JR5rRWGfjwrYmCwCPeY62SALJX5M",
+  "B": "z4EBG9jAcKVZ3yFgRoUMa16NZKfvu63N2Ben3p6BCJGqj2fctFD"
+ },
+ "swing": null,
+ "tempo": 124,
+ "timeline": {
+  "blocks": [
+   {
+    "bars": 4,
+    "col": 11,
+    "end_col": 37,
+    "end_line": 15,
+    "lane": "A.kick",
+    "line": 15,
+    "params": {
+     "kit": "drums-v8"
+    },
+    "placed": false,
+    "play": 0,
+    "section": "groove",
+    "span": {
+     "end": 485,
+     "end16": 485,
+     "start": 459,
+     "start16": 459
+    },
+    "start": 0,
+    "text": "kick drm_kick kit=drums-v8"
+   },
+   {
+    "bars": 4,
+    "col": 40,
+    "end_col": 78,
+    "end_line": 15,
+    "lane": "A.hihat",
+    "line": 15,
+    "params": {
+     "kit": "drums-v8",
+     "vel": "70..105"
+    },
+    "placed": false,
+    "play": 0,
+    "section": "groove",
+    "span": {
+     "end": 526,
+     "end16": 526,
+     "start": 488,
+     "start16": 488
+    },
+    "start": 0,
+    "text": "hihat drm_hat kit=drums-v8 vel=70..105"
+   },
+   {
+    "bars": 4,
+    "col": 11,
+    "end_col": 52,
+    "end_line": 16,
+    "lane": "B.arp",
+    "line": 16,
+    "params": {
+     "inst": "bright-pluck",
+     "vel": "70..100"
+    },
+    "placed": false,
+    "play": 0,
+    "section": "groove",
+    "span": {
+     "end": 578,
+     "end16": 578,
+     "start": 537,
+     "start16": 537
+    },
+    "start": 0,
+    "text": "arp syn_arp inst=bright-pluck vel=70..100"
+   },
+   {
+    "bars": 4,
+    "col": 11,
+    "end_col": 37,
+    "end_line": 15,
+    "lane": "A.kick",
+    "line": 15,
+    "params": {
+     "kit": "drums-v8"
+    },
+    "placed": false,
+    "play": 1,
+    "section": "groove@2",
+    "span": {
+     "end": 485,
+     "end16": 485,
+     "start": 459,
+     "start16": 459
+    },
+    "start": 4,
+    "text": "kick drm_kick kit=drums-v8"
+   },
+   {
+    "bars": 4,
+    "col": 40,
+    "end_col": 78,
+    "end_line": 15,
+    "lane": "A.hihat",
+    "line": 15,
+    "params": {
+     "kit": "drums-v8",
+     "vel": "70..105"
+    },
+    "placed": false,
+    "play": 1,
+    "section": "groove@2",
+    "span": {
+     "end": 526,
+     "end16": 526,
+     "start": 488,
+     "start16": 488
+    },
+    "start": 4,
+    "text": "hihat drm_hat kit=drums-v8 vel=70..105"
+   },
+   {
+    "bars": 4,
+    "col": 11,
+    "end_col": 52,
+    "end_line": 16,
+    "lane": "B.arp",
+    "line": 16,
+    "params": {
+     "inst": "bright-pluck",
+     "vel": "70..100"
+    },
+    "placed": false,
+    "play": 1,
+    "section": "groove@2",
+    "span": {
+     "end": 578,
+     "end16": 578,
+     "start": 537,
+     "start16": 537
+    },
+    "start": 4,
+    "text": "arp syn_arp inst=bright-pluck vel=70..100"
+   },
+   {
+    "bars": 4,
+    "col": 11,
+    "end_col": 37,
+    "end_line": 15,
+    "lane": "A.kick",
+    "line": 15,
+    "params": {
+     "kit": "drums-v8"
+    },
+    "placed": false,
+    "play": 2,
+    "section": "groove@3",
+    "span": {
+     "end": 485,
+     "end16": 485,
+     "start": 459,
+     "start16": 459
+    },
+    "start": 8,
+    "text": "kick drm_kick kit=drums-v8"
+   },
+   {
+    "bars": 4,
+    "col": 40,
+    "end_col": 78,
+    "end_line": 15,
+    "lane": "A.hihat",
+    "line": 15,
+    "params": {
+     "kit": "drums-v8",
+     "vel": "70..105"
+    },
+    "placed": false,
+    "play": 2,
+    "section": "groove@3",
+    "span": {
+     "end": 526,
+     "end16": 526,
+     "start": 488,
+     "start16": 488
+    },
+    "start": 8,
+    "text": "hihat drm_hat kit=drums-v8 vel=70..105"
+   },
+   {
+    "bars": 4,
+    "col": 11,
+    "end_col": 52,
+    "end_line": 16,
+    "lane": "B.arp",
+    "line": 16,
+    "params": {
+     "inst": "bright-pluck",
+     "vel": "70..100"
+    },
+    "placed": false,
+    "play": 2,
+    "section": "groove@3",
+    "span": {
+     "end": 578,
+     "end16": 578,
+     "start": 537,
+     "start16": 537
+    },
+    "start": 8,
+    "text": "arp syn_arp inst=bright-pluck vel=70..100"
+   },
+   {
+    "bars": 4,
+    "col": 11,
+    "end_col": 37,
+    "end_line": 15,
+    "lane": "A.kick",
+    "line": 15,
+    "params": {
+     "kit": "drums-v8"
+    },
+    "placed": false,
+    "play": 3,
+    "section": "groove@4",
+    "span": {
+     "end": 485,
+     "end16": 485,
+     "start": 459,
+     "start16": 459
+    },
+    "start": 12,
+    "text": "kick drm_kick kit=drums-v8"
+   },
+   {
+    "bars": 4,
+    "col": 40,
+    "end_col": 78,
+    "end_line": 15,
+    "lane": "A.hihat",
+    "line": 15,
+    "params": {
+     "kit": "drums-v8",
+     "vel": "70..105"
+    },
+    "placed": false,
+    "play": 3,
+    "section": "groove@4",
+    "span": {
+     "end": 526,
+     "end16": 526,
+     "start": 488,
+     "start16": 488
+    },
+    "start": 12,
+    "text": "hihat drm_hat kit=drums-v8 vel=70..105"
+   },
+   {
+    "bars": 4,
+    "col": 11,
+    "end_col": 52,
+    "end_line": 16,
+    "lane": "B.arp",
+    "line": 16,
+    "params": {
+     "inst": "bright-pluck",
+     "vel": "70..100"
+    },
+    "placed": false,
+    "play": 3,
+    "section": "groove@4",
+    "span": {
+     "end": 578,
+     "end16": 578,
+     "start": 537,
+     "start16": 537
+    },
+    "start": 12,
+    "text": "arp syn_arp inst=bright-pluck vel=70..100"
+   },
+   {
+    "bars": 4,
+    "col": 11,
+    "end_col": 37,
+    "end_line": 15,
+    "lane": "A.kick",
+    "line": 15,
+    "params": {
+     "kit": "drums-v8"
+    },
+    "placed": false,
+    "play": 4,
+    "section": "groove@5",
+    "span": {
+     "end": 485,
+     "end16": 485,
+     "start": 459,
+     "start16": 459
+    },
+    "start": 16,
+    "text": "kick drm_kick kit=drums-v8"
+   },
+   {
+    "bars": 4,
+    "col": 40,
+    "end_col": 78,
+    "end_line": 15,
+    "lane": "A.hihat",
+    "line": 15,
+    "params": {
+     "kit": "drums-v8",
+     "vel": "70..105"
+    },
+    "placed": false,
+    "play": 4,
+    "section": "groove@5",
+    "span": {
+     "end": 526,
+     "end16": 526,
+     "start": 488,
+     "start16": 488
+    },
+    "start": 16,
+    "text": "hihat drm_hat kit=drums-v8 vel=70..105"
+   },
+   {
+    "bars": 4,
+    "col": 11,
+    "end_col": 52,
+    "end_line": 16,
+    "lane": "B.arp",
+    "line": 16,
+    "params": {
+     "inst": "bright-pluck",
+     "vel": "70..100"
+    },
+    "placed": false,
+    "play": 4,
+    "section": "groove@5",
+    "span": {
+     "end": 578,
+     "end16": 578,
+     "start": 537,
+     "start16": 537
+    },
+    "start": 16,
+    "text": "arp syn_arp inst=bright-pluck vel=70..100"
+   },
+   {
+    "bars": 4,
+    "col": 11,
+    "end_col": 37,
+    "end_line": 15,
+    "lane": "A.kick",
+    "line": 15,
+    "params": {
+     "kit": "drums-v8"
+    },
+    "placed": false,
+    "play": 5,
+    "section": "groove@6",
+    "span": {
+     "end": 485,
+     "end16": 485,
+     "start": 459,
+     "start16": 459
+    },
+    "start": 20,
+    "text": "kick drm_kick kit=drums-v8"
+   },
+   {
+    "bars": 4,
+    "col": 40,
+    "end_col": 78,
+    "end_line": 15,
+    "lane": "A.hihat",
+    "line": 15,
+    "params": {
+     "kit": "drums-v8",
+     "vel": "70..105"
+    },
+    "placed": false,
+    "play": 5,
+    "section": "groove@6",
+    "span": {
+     "end": 526,
+     "end16": 526,
+     "start": 488,
+     "start16": 488
+    },
+    "start": 20,
+    "text": "hihat drm_hat kit=drums-v8 vel=70..105"
+   },
+   {
+    "bars": 4,
+    "col": 11,
+    "end_col": 52,
+    "end_line": 16,
+    "lane": "B.arp",
+    "line": 16,
+    "params": {
+     "inst": "bright-pluck",
+     "vel": "70..100"
+    },
+    "placed": false,
+    "play": 5,
+    "section": "groove@6",
+    "span": {
+     "end": 578,
+     "end16": 578,
+     "start": 537,
+     "start16": 537
+    },
+    "start": 20,
+    "text": "arp syn_arp inst=bright-pluck vel=70..100"
+   },
+   {
+    "bars": 4,
+    "col": 11,
+    "end_col": 37,
+    "end_line": 15,
+    "lane": "A.kick",
+    "line": 15,
+    "params": {
+     "kit": "drums-v8"
+    },
+    "placed": false,
+    "play": 6,
+    "section": "groove@7",
+    "span": {
+     "end": 485,
+     "end16": 485,
+     "start": 459,
+     "start16": 459
+    },
+    "start": 24,
+    "text": "kick drm_kick kit=drums-v8"
+   },
+   {
+    "bars": 4,
+    "col": 40,
+    "end_col": 78,
+    "end_line": 15,
+    "lane": "A.hihat",
+    "line": 15,
+    "params": {
+     "kit": "drums-v8",
+     "vel": "70..105"
+    },
+    "placed": false,
+    "play": 6,
+    "section": "groove@7",
+    "span": {
+     "end": 526,
+     "end16": 526,
+     "start": 488,
+     "start16": 488
+    },
+    "start": 24,
+    "text": "hihat drm_hat kit=drums-v8 vel=70..105"
+   },
+   {
+    "bars": 4,
+    "col": 11,
+    "end_col": 52,
+    "end_line": 16,
+    "lane": "B.arp",
+    "line": 16,
+    "params": {
+     "inst": "bright-pluck",
+     "vel": "70..100"
+    },
+    "placed": false,
+    "play": 6,
+    "section": "groove@7",
+    "span": {
+     "end": 578,
+     "end16": 578,
+     "start": 537,
+     "start16": 537
+    },
+    "start": 24,
+    "text": "arp syn_arp inst=bright-pluck vel=70..100"
+   },
+   {
+    "bars": 4,
+    "col": 11,
+    "end_col": 37,
+    "end_line": 15,
+    "lane": "A.kick",
+    "line": 15,
+    "params": {
+     "kit": "drums-v8"
+    },
+    "placed": false,
+    "play": 7,
+    "section": "groove@8",
+    "span": {
+     "end": 485,
+     "end16": 485,
+     "start": 459,
+     "start16": 459
+    },
+    "start": 28,
+    "text": "kick drm_kick kit=drums-v8"
+   },
+   {
+    "bars": 4,
+    "col": 40,
+    "end_col": 78,
+    "end_line": 15,
+    "lane": "A.hihat",
+    "line": 15,
+    "params": {
+     "kit": "drums-v8",
+     "vel": "70..105"
+    },
+    "placed": false,
+    "play": 7,
+    "section": "groove@8",
+    "span": {
+     "end": 526,
+     "end16": 526,
+     "start": 488,
+     "start16": 488
+    },
+    "start": 28,
+    "text": "hihat drm_hat kit=drums-v8 vel=70..105"
+   },
+   {
+    "bars": 4,
+    "col": 11,
+    "end_col": 52,
+    "end_line": 16,
+    "lane": "B.arp",
+    "line": 16,
+    "params": {
+     "inst": "bright-pluck",
+     "vel": "70..100"
+    },
+    "placed": false,
+    "play": 7,
+    "section": "groove@8",
+    "span": {
+     "end": 578,
+     "end16": 578,
+     "start": 537,
+     "start16": 537
+    },
+    "start": 28,
+    "text": "arp syn_arp inst=bright-pluck vel=70..100"
+   }
+  ],
+  "chips": [],
+  "lanes": [
+   {
+    "id": "A.kick",
+    "inst": null,
+    "kind": "part",
+    "role": "kick",
+    "route": null,
+    "target": "A"
+   },
+   {
+    "id": "A.hihat",
+    "inst": null,
+    "kind": "part",
+    "role": "hihat",
+    "route": null,
+    "target": "A"
+   },
+   {
+    "id": "B.arp",
+    "inst": "bright-pluck",
+    "kind": "part",
+    "role": "arp",
+    "route": null,
+    "target": "B"
+   }
+  ]
+ },
+ "uses_assets": false,
+ "version": 1,
+ "warnings": 0
+}

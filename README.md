@@ -14,7 +14,8 @@ Bundle id `app.beatscript`, iPadOS 18+, arm64.
 | `scripts/build-xcframework.sh` | builds the engine: static libs for iOS device, iOS simulator and macOS, packed as `rust/dist/djmobileFFI.xcframework`, plus the UniFFI Swift bindings `Sources/BeatScriptEngine/djmobile.swift` and the parity fixtures. Nothing it makes is committed |
 | `rust/PINS` | the two revisions it builds: the Android app's UniFFI crate (`djmobile`, in `stackdump/beatscript-app` `rust/`) and the engine, public [stackdump/beatscript](https://github.com/stackdump/beatscript), which every `beatscript` git dependency of the crate is set to |
 | `Sources/BeatScriptEngine` | `Engine.swift`: a small face over the bindings (the audio session, Eval, Stop, status, marks, levels) |
-| `Sources/BeatScriptUI` | the screen (`ScriptView`), the editor (`CodeEditor`: the engine's highlighting, the lit lines, Follow), the model, the link router and the CID fetch (`Links`), the pairing transport (`Pairing`) |
+| `rust/extra` | UniFFI exports the iPad needs before the pinned crate has them (public code, appended to the crate's `beatscript/glue.rs` at build time, skipped once the crate defines the function): `beatscript_check_report`, the whole `check` report as JSON |
+| `Sources/BeatScriptUI` | the screen (`ScriptView`), the editor (`CodeEditor`: the engine's highlighting, the lit lines, Follow), the read-only Timeline (`Timeline`, `TimelineView`), the model, the link router and the CID fetch (`Links`), the pairing transport (`Pairing`) |
 | `Tests/BeatScriptParityTests` | XCTest: CID parity (`btw_parity`, `generate_parity`), the engine's own `cid-pins.json` at the pin, beatscript.app's live `/api/check`, the link forms, and a playback check |
 | `docs/ADOPTER-TIER.md` | the plan for native iPad, Android and desktop after the PWA (R19) |
 | `App/BeatScript.xcodeproj` | the iPad app target over the package's `BeatScriptUI` |
@@ -46,6 +47,13 @@ Launch environment (debug aids; `SIMCTL_CHILD_` prefix on the simulator): `BEATS
   returns, and nothing staged lands afterwards. It is never the language's `stop`, which leaves the decks
   playing.
 - **Follow** keeps the line that plays in view. The lit lines and hits come from the engine's marks.
+- **Timeline** (read-only, stackdump/beatscript docs/TIMELINE.md §4 "Parity"): the program as sections and lanes of
+  blocks, drawn from the `timeline` report of `check` through the engine, with a playhead that follows the program
+  that plays (and Follow turns its page). It never edits: no handles, no gestures beyond scrolling, no apply bar.
+  Blocks are pattern placeholders (no waveforms on mobile yet), and a block of a private asset
+  (`license restricted-private`) is a labelled placeholder, "name · private". It is laid out for landscape; in
+  portrait (or a narrow Split View window) a compact fallback (the section strip and what each lane plays now)
+  says "Rotate for timeline". Nothing forces a rotation. The Timeline button in the tools row hides it.
 - **Open** takes every form a program travels in: `https://beatscript.app/#CID.packed`, `/c/CID.packed`,
   `beats.bitwrap.io/p#…`, a bare `CID.packed`, and a CID alone (`/p/CID` or bare). A CID opens from the saved
   programs, else from `GET https://beatscript.app/api/programs/<CID>`, whose text must have that CID.
