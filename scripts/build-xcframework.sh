@@ -16,6 +16,8 @@
 #                          pins, so the lock holds one rev per git source (checked: two would link two djrusts).
 #                          Empty: the crate's own pin is used and the build is --locked.
 # `UPDATE=1` re-pins both to origin/main and rewrites rust/PINS.
+# rust/patches/*.patch fix the pinned crate against the engine rev; rust/extra/*.rs are exports the iPad needs that
+# the crate does not have yet (each appended to its beatscript/glue.rs unless it already defines that function).
 #
 # FEATURES: the crate's cargo features (default "network": pairing with beatscript.app, private pushes).
 # The crate is `cdylib + lib`; `cargo rustc --crate-type staticlib` gives the .a without editing its Cargo.toml.
@@ -39,7 +41,8 @@ APP_REV=$(awk '$1=="beatscript-app"{print $2}' "$PIN")
 BS_REV=$(awk '$1=="beatscript"{print $2}' "$PIN")
 
 # snapshot (re-extracted only when a pin changes)
-key="$APP_REV ${BS_REV:-own}"
+# the key holds the patches and extras too, so changing one re-extracts the snapshot
+key="$APP_REV ${BS_REV:-own} $( { cat "$R"/patches/*.patch "$R"/extra/*.rs 2>/dev/null || true; } | shasum | cut -c1-12)"
 CRATE="$U/beatscript-app/rust"
 if [ "$(cat "$U/.beatscript-app.rev" 2>/dev/null)" != "$key" ]; then
   rm -rf "${U:?}/beatscript-app"; mkdir -p "$U/beatscript-app"
@@ -58,7 +61,15 @@ if [ "$(cat "$U/.beatscript-app.rev" 2>/dev/null)" != "$key" ]; then
       -p djrust -p djrust-wallet -p windwheel)
   fi
   # fixes the pinned crate needs against this engine rev (until beatscript-app carries them itself)
-  for p in "$R"/patches/*.patch; do [ -f "$p" ] && patch -p1 -d "$U/beatscript-app" < "$p"; done
+  for p in "$R"/patches/*.patch; do [ -f "$p" ] || continue; patch -p1 -d "$U/beatscript-app" < "$p"; done
+  # exports the iPad needs that the pinned crate does not have yet (public code only, appended to the crate's
+  # beatscript/glue.rs): each is skipped once the crate defines a function of that name itself
+  for x in "$R"/extra/*.rs; do
+    [ -f "$x" ] || continue
+    fn=$(grep -o -m1 'pub fn [a-z_0-9]*' "$x" | cut -d' ' -f3)
+    if grep -rqw "fn $fn" "$CRATE/src"; then echo "extra: the crate has $fn, $(basename "$x") skipped"
+    else cat "$x" >> "$CRATE/src/beatscript/glue.rs"; echo "extra: $fn appended"; fi
+  done
   echo "$key" > "$U/.beatscript-app.rev"; echo "snapshot beatscript-app @ ${APP_REV:0:7}, beatscript @ ${BS_REV:0:7}"
 fi
 LOCK=--locked; [ -n "$BS_REV" ] && LOCK=""

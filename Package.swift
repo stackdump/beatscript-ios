@@ -30,7 +30,7 @@ let package = Package(
     // CID parity with the Android app (its btw_parity / generate_parity suites) and the site.
     .testTarget(
       name: "BeatScriptParityTests", dependencies: ["BeatScriptEngine", "BeatScriptUI"],
-      resources: [.copy("Fixtures")],
+      resources: [.copy("Fixtures"), .copy("TimelineFixtures")],
       swiftSettings: [.swiftLanguageMode(.v5)]),
   ]
 )
