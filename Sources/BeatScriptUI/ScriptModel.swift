@@ -25,6 +25,14 @@ public final class ScriptModel {
   /// The read-only Timeline (landscape; portrait shows its compact fallback). The editor's program and the one that
   /// plays are laid out apart, so the playhead is drawn over the program that is heard.
   public var showTimeline = true
+  /// The auto master, the listener's switch (on unless it was turned off here): the engine finishes a program that sets no
+  /// master of its own. Off, it plays as written. The program does not change.
+  public var autoMaster = UserDefaults.standard.object(forKey: "auto_master") as? Bool ?? true {
+    didSet {
+      UserDefaults.standard.set(autoMaster, forKey: "auto_master")
+      try? engine?.player.setAutoMaster(on: autoMaster)
+    }
+  }
   public private(set) var editorTimeline: TimelineLayout?
   public private(set) var playingTimeline: TimelineLayout?
   /// A note for the person, shown in the card that did the thing (DESIGN: no toasts).
@@ -62,6 +70,7 @@ public final class ScriptModel {
     if let engine { return engine }
     do {
       let e = try BeatScriptEngine(soundFontDir: soundFontDir, storeDir: storeDir)
+      try? e.player.setAutoMaster(on: autoMaster)
       engine = e
       engineError = nil
       log.info("engine up: \(e.info.sampleRate) Hz, \(e.info.soundFonts) soundfonts")

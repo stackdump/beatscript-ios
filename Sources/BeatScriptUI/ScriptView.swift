@@ -117,6 +117,8 @@ public struct ScriptView: View {
           }
         }
         Spacer()
+        Toggle("Auto master", isOn: $model.autoMaster).toggleStyle(.button).font(.caption)
+          .accessibilityIdentifier("auto-master")
         Toggle("⇣ Follow", isOn: $model.follow).toggleStyle(.button).font(.caption)
           .accessibilityIdentifier("follow")
       }
